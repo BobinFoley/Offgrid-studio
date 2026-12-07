@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/space-grotesk';
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f7f7f2" />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar wrap">
+    <a class="brand" href="/" aria-label="Offgrid home"><span aria-hidden="true">✳</span> offgrid<sup>™</sup></a>
+    <nav aria-label="Main navigation">
+      <a href="/#industries">Industries</a>
+      <a href="/#services">Services</a>
+    </nav>
+    <a class="top-contact" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="bar wrap">
+    <a class="brand" href="/" aria-label="Offgrid home"><span aria-hidden="true">✳</span> offgrid<sup>™</sup></a>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root { --paper: #f7f7f2; --ink: #161812; --muted: #55584e; --lime: #d7fa52; --rule: #dedfd4; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Space Grotesk Variable', 'Arial', sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #779413; outline-offset: 5px; }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { width: min(1320px, 92%); margin-inline: auto; }
+  .skip { position: absolute; z-index: 2; left: 20px; top: 10px; transform: translateY(-160%); background: var(--lime); padding: 10px; }
+  .skip:focus { transform: none; }
+  .bar { min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; font-size: 29px; font-weight: 800; letter-spacing: -.085em; line-height: 1; }
+  .brand span { font-size: 30px; margin-right: 8px; }
+  .brand sup { font-size: 10px; margin: 0 0 13px 3px; letter-spacing: 0; }
+  nav { display: flex; gap: 34px; }
+  nav a, footer > a:last-child { font-size: 14px; font-weight: 600; }
+  nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .top-contact { display: inline-flex; align-items: center; gap: 15px; padding: 11px 16px; border: 1px solid #bbbdb0; border-radius: 100px; font-size: 14px; font-weight: 700; }
+  .top-contact:hover { background: var(--lime); border-color: var(--lime); }
+  .hero { isolation: isolate; position: relative; display: flex; align-items: center; overflow: hidden; min-height: clamp(500px, 43vw, 645px); border-radius: 21px; background: #151611; color: var(--paper); }
+  .hero-art { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(90deg,#141510 0%, #141510c9 28%, transparent 61%), url('/orbit.webp'); background-position: center, center; background-size: cover; }
+  .hero-copy { padding: 58px clamp(30px, 5vw, 80px); }
+  .eyebrow { display: flex; align-items: center; gap: 9px; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; }
+  .dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #79971c; }
+  .hero .dot { background: var(--lime); box-shadow: 0 0 14px #d7fa5270; }
+  h1 { margin-top: 27px; font-size: clamp(52px, 6.65vw, 105px); line-height: .93; letter-spacing: -.083em; font-weight: 750; }
+  h1 em { color: var(--lime); font-style: normal; }
+  .intro { margin-top: 25px; max-width: 310px; color: #e0e1d8; font-size: 17px; line-height: 1.55; }
+  .button { display: inline-flex; align-items: center; gap: 28px; margin-top: 28px; padding: 14px 19px; border-radius: 100px; background: var(--lime); color: var(--ink); font-weight: 750; font-size: 14px; }
+  .button:hover { background: white; }
+  .button span, .top-contact span { font-size: 17px; line-height: 1; }
+  .hero-caption { position: absolute; right: 28px; bottom: 23px; display: flex; align-items: center; gap: 11px; font: 10px ui-monospace, monospace; letter-spacing: .12em; color: #d8dacf; }
+  .hero-caption span { color: var(--lime); font-size: 16px; }
+  .section { padding-block: 78px 8px; scroll-margin-top: 15px; }
+  .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 30px; }
+  h2 { margin-top: 14px; font-size: clamp(45px, 5.35vw, 82px); line-height: .98; letter-spacing: -.075em; }
+  h2 span { color: #79971c; }
+  .section-heading p, .project-label p, .service-list p, .project-detail { color: var(--muted); line-height: 1.55; }
+  .section-heading p { max-width: 250px; padding-bottom: 4px; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  summary { display: block; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .project-art { display: grid; place-items: center; aspect-ratio: 1.62; border-radius: 15px; overflow: hidden; padding: 9%; }
+  .northline { background: #cad5c8; }
+  .daybreak { background: #e9b7a7; }
+  .mockup { border-radius: 7px; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: start; position: relative; padding: 8%; box-shadow: 0 16px 30px #18171142; transition: transform .25s ease; }
+  summary:hover .mockup { transform: scale(1.035); }
+  .northline .mockup { color: #fff; background: linear-gradient(110deg,#14231ee0,#14231e22), url('/ridge.webp') center / cover, #294134; }
+  .daybreak .mockup { color: #3d1b22; background: linear-gradient(90deg,#fbb09be8,#fbb09b5c), url('/coffee.webp') center / cover, #f6af97; }
+  .mock-nav { position: absolute; inset: 8% 8% auto; display: flex; justify-content: space-between; text-transform: uppercase; font-size: clamp(8px, 1vw, 14px); font-weight: 800; letter-spacing: .1em; }
+  .mock-title { font-family: Georgia, serif; line-height: .93; font-size: clamp(23px, 4vw, 64px); max-width: 75%; letter-spacing: -.05em; }
+  .mock-button { margin-top: 6%; font-size: clamp(7px, .9vw, 12px); padding: .45em .8em; border: 1px solid currentColor; border-radius: 100px; }
+  .project-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  h3 { font-size: 24px; letter-spacing: -.05em; }
+  .project-label p { font-size: 14px; margin-top: 3px; }
+  .project-icon { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--rule); border-radius: 50%; font-size: 21px; }
+  summary:hover .project-icon, details[open] .project-icon { background: var(--lime); border-color: var(--lime); }
+  details[open] .project-icon { transform: rotate(45deg); }
+  .project-detail { padding-block: 14px; }
+  .service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+  .service-list article { border-top: 1px solid var(--rule); padding-block: 20px; }
+  .service-list p { margin-top: 9px; max-width: 36ch; }
+  .contact { margin-top: 66px; padding: clamp(32px, 6vw, 84px); border-radius: 21px; background: var(--lime); }
+  .contact h2 { margin-bottom: 20px; }
+  .contact > p:not(.eyebrow) { max-width: 42ch; line-height: 1.55; }
+  .contact .button { background: var(--ink); color: white; }
+  .contact .button:hover { background: #363a29; }
+  @media (max-width: 700px) {
+    .bar { min-height: 69px; gap: 10px; }
+    .brand { font-size: 24px; }
+    .brand span { font-size: 24px; margin-right: 5px; }
+    nav { gap: 12px; }
+    nav a, .top-contact { font-size: 12px; }
+    .top-contact { padding: 8px 10px; gap: 4px; }
+    .hero { align-items: end; min-height: 600px; }
+    .hero-art { background-image: linear-gradient(0deg,#141510 9%,#141510eb 37%,transparent 72%), url('/orbit.webp'); background-size: cover, auto 78%; background-position: center, 78% top; background-repeat: no-repeat; }
+    .hero-copy { padding: 44px 23px; }
+    h1 { font-size: clamp(40px, 9.8vw, 66px); }
+    .hero-caption { display: none; }
+    .section { padding-top: 53px; }
+    .section-heading { align-items: start; flex-direction: column; }
+    .projects, .service-list { grid-template-columns: 1fr; }
+    .mock-title { font-size: clamp(30px, 8vw, 53px); }
+    .service-list { gap: 0; }
+  }
+  @media (max-width: 380px) {
+    header.bar { gap: 6px; }
+    header .brand, header .brand span { font-size: 21px; }
+    header nav { display: grid; gap: 3px; }
+    .top-contact { padding-inline: 7px; white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .mockup { transition: none; }
+  }
+</style>

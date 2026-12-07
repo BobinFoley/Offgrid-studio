@@ -1,0 +1,22 @@
+---
+import { industries } from '../data/industries.js';
+const { current } = Astro.props;
+const links = industries.filter(industry => industry.slug !== current);
+---
+<section class="section wrap" id="industries" aria-labelledby="industries-title">
+  <p class="eyebrow"><span class="dot"></span> Foley, Alabama</p>
+  <div class="section-heading">
+    <h2 id="industries-title">{current ? 'More industries' : 'Find your trade'}<span>.</span></h2>
+  </div>
+  <ul class="industry-list">
+    {links.map(({slug, name}) => (
+      <li><a href={`/foley-al/${slug}/`}>{name}<span aria-hidden="true">↗</span></a></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .industry-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .industry-list a { display: flex; justify-content: space-between; gap: 14px; align-items: center; border-top: 1px solid var(--rule); padding: 18px 10px; font-size: clamp(17px, 2vw, 24px); font-weight: 700; letter-spacing: -.04em; }
+  .industry-list a:hover { background: var(--lime); }
+  @media (max-width: 700px) { .industry-list { grid-template-columns: 1fr; } }
+</style>

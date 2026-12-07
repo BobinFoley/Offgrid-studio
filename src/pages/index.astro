@@ -1,0 +1,66 @@
+---
+import Site from '../layouts/Site.astro';
+import IndustryLinks from '../layouts/IndustryLinks.astro';
+const projects = [
+  { name: 'Northline', type: 'Outdoor · E-commerce', theme: 'northline', headline: 'The wild is calling.', detail: 'An outdoor shop concept built around a simple idea: make it easy to find the right gear and get outside.' },
+  { name: 'Daybreak', type: 'Food & drink · Brand website', theme: 'daybreak', headline: 'Good mornings start here.', detail: 'A coffee roaster concept that brings warmth to the daily ritual and puts the people behind each roast front and center.' },
+];
+const services = [
+  { name: 'Web design', detail: 'Custom, responsive websites with clear navigation and a visual identity that feels like yours.' },
+  { name: 'Development', detail: 'Fast, accessible builds that work across devices and are easy to maintain.' },
+  { name: 'Digital direction', detail: 'A clear plan for your site’s structure, messaging, and visual style before we start building.' },
+];
+---
+<Site title="Contractor Web Design in Foley, AL | Offgrid" description="Offgrid designs websites for Foley, Alabama plumbers, HVAC contractors, fence builders, flooring companies, and window treatment companies.">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-art"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Foley, Alabama · Web design</p>
+        <h1 id="hero-title">Websites built<br /><em>for the trades.</em></h1>
+        <p class="intro">Offgrid builds websites for Foley contractors that make it easy for local customers to call or request an estimate.</p>
+        <a class="button" href="#industries">Find your industry <span aria-hidden="true">↘</span></a>
+      </div>
+      <p class="hero-caption" aria-hidden="true">OFFGRID™ STUDIO <span>✳</span></p>
+    </section>
+    <IndustryLinks />
+    <section id="work" class="section wrap" aria-labelledby="work-title">
+      <p class="eyebrow"><span class="dot"></span> Portfolio</p>
+      <div class="section-heading">
+        <h2 id="work-title">Selected work<span>.</span></h2>
+        <p>Two design concepts for brands with very different audiences.</p>
+      </div>
+      <div class="projects">
+        {projects.map(project => (
+          <details class="project">
+            <summary>
+              <div class:list={['project-art', project.theme]} aria-hidden="true">
+                <div class="mockup">
+                  <div class="mock-nav"><span>{project.name}</span><span>☰</span></div>
+                  <div class="mock-title">{project.headline}</div>
+                  <span class="mock-button">Explore ↗</span>
+                </div>
+              </div>
+              <div class="project-label">
+                <div><h3>{project.name}</h3><p>{project.type}</p></div>
+                <span class="project-icon" aria-hidden="true">+</span>
+              </div>
+            </summary>
+            <p class="project-detail">{project.detail}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section id="services" class="section services wrap" aria-labelledby="services-title">
+      <p class="eyebrow"><span class="dot"></span> Services</p>
+      <h2 id="services-title">What we do<span>.</span></h2>
+      <div class="service-list">
+        {services.map(service => <article><h3>{service.name}</h3><p>{service.detail}</p></article>)}
+      </div>
+    </section>
+    <section id="contact" class="contact wrap" aria-labelledby="contact-title">
+      <p class="eyebrow"><span class="dot"></span> Project inquiries</p>
+      <h2 id="contact-title">Tell us what<br />you’re building.</h2>
+      <p>Have a website in mind? Share a little about your business and what you want the site to do.</p>
+      <a class="button" href="mailto:hello@example.com?subject=Website%20project%20inquiry">Email the studio <span aria-hidden="true">↗</span></a>
+    </section>
+</Site>
